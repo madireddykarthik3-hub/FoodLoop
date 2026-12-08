@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FOOD LOOP – Good Food. Great Loops.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#FF6538" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+   <path class="lp" d="M40 17A18 18 0 1 0 42 26"/><path class="lp" d="M40 7v10H30"/>
+   <g class="fk" stroke="#FFF8EF" stroke-width="2"><path d="M20 15v6a3 3 0 0 0 6 0v-6M23 15v18"/></g>
+  </svg>FOOD LOOP
+ </div>
+ <div class="ctl">
+  <button id="acct">Sign in</button>
+  <button id="rm" aria-pressed="false">Reduce motion</button>
+  <button id="th" aria-label="Toggle theme">Light mode</button>
+ </div>
+</header>
+
+<div class="hero hx" id="hx" data-fx="steam">
+ <div class="hx-clip" aria-hidden="true"><div class="hx-bg"></div></div>
+ <nav class="hx-tabs" aria-label="Featured dishes"><div class="tl" role="tablist" id="hxTabs"></div></nav>
+ <div class="hx-main">
+  <div class="hx-copy">
+   <p class="hx-kick">Your next <em>favourite</em> meal is just one loop away.</p>
+   <h1 id="hxT" aria-live="polite"><span class="ln"><span>The Hyderabadi</span></span><span class="ln"><span>Dum Biryani</span></span></h1>
+   <p class="sub" id="hxD"></p>
+   <div class="hx-meta" id="hxM"></div>
+   <div class="hx-price" id="hxP"></div>
+   <div class="hx-buy">
+    <div class="hx-q" role="group" aria-label="Quantity"><button id="hxMn" aria-label="Fewer">−</button><span id="hxQ">1</span><button id="hxPl" aria-label="More">+</button></div>
+    <button class="hx-add" id="hxA"><span>Add to order</span></button>
+   </div>
+  </div>
+  <div class="hx-stage" id="hxS">
+   <div class="hx-glow"></div>
+   <svg class="hx-ringT" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="hxc" d="M100 100m-95 0a95 95 0 1 1 190 0a95 95 0 1 1-190 0"/></defs>
+    <text font-family="Space Grotesk" font-weight="700" font-size="8.5" fill="#E8B55A" fill-opacity=".85"><textPath href="#hxc" textLength="592" lengthAdjust="spacing">GOOD FOOD • GREAT LOOPS • GOOD FOOD • GREAT LOOPS • GOOD FOOD • GREAT LOOPS •</textPath></text></svg>
+   <div class="hx-plate" id="hxPl8"></div>
+   <canvas class="hx-fx" id="hxFx" aria-hidden="true"></canvas>
+  </div>
+ </div>
+ <div class="hx-bar"><div class="hx-scroll" aria-hidden="true">Scroll <b></b></div></div>
+</div>
+
+<section id="restaurants"><h2>Where the <em>loops</em> start</h2>
+ <div class="rtools"><input id="rq" class="sin" type="search" placeholder="Search restaurants or cuisines" aria-label="Search restaurants" maxlength="60"><div class="moods" id="rsort" style="margin:0"></div></div>
+ <div class="moods" id="rchips"></div><div class="rgrid" id="rgrid" aria-live="polite"></div></section>
+<section>
+ <h2>Nine effects, <em>one</em> library</h2>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="budget">
+ <h2>Loop within your <em>budget</em></h2>
+ <div class="bud">
+  <div>
+   <div class="amt"><span>I have</span>₹<b id="bAmt">300</b></div>
+   <input id="bSl" type="range" min="50" max="1000" step="10" value="300" aria-label="Budget in rupees">
+   <div class="cnt">You can get <b id="bCnt">0</b> dishes</div>
+   <div class="chips">
+    <button class="on" data-veg="">All</button><button data-veg="true">Veg</button><button data-veg="false">Non-veg</button>
+    <button class="on" data-cat="">Any course</button><button data-cat="Starters">Starters</button><button data-cat="Mains">Mains</button><button data-cat="Desserts">Desserts</button><button data-cat="Drinks">Drinks</button>
+   </div>
+  </div>
+  <canvas id="bJar" aria-label="Jar filling with coins as the budget grows"></canvas>
+ </div>
+ <div class="res" id="bRes" aria-live="polite"></div>
+</section>
+<section id="mood"><h2>Pick a <em>mood</em></h2>
+ <div class="moods"><button data-mood="comfort">Comfort</button><button data-mood="healthy">Healthy</button><button data-mood="spicy">Spicy</button><button data-mood="sweet tooth">Sweet tooth</button><button data-mood="late night">Late night</button></div>
+ <div class="res" id="moodRes"><p style="color:var(--mut)">Choose a mood to see what fits.</p></div></section>
+<section id="combo"><h2>Build a <em>combo</em></h2>
+ <div class="cb"><label>Budget ₹ <input id="cbB" type="number" min="1" max="100000" value="900"></label><label>People <input id="cbP" type="number" min="1" max="20" value="2"></label></div>
+ <div id="cbOut" aria-live="polite"></div></section>
+<button id="cartBtn" aria-label="Open cart">Cart <b id="cartN">0</b></button><div id="ov"></div>
+<aside id="cart" aria-label="Cart"><div class="top"><h3>Your cart</h3><button id="cx" aria-label="Close cart">Close</button></div><div id="cl"></div>
+ <div class="tot"><span>Subtotal</span><span id="ctot">₹0</span></div><button class="on" id="cgo">Checkout</button></aside><section class="ovl" id="au" aria-label="Sign in or create account"><button class="x" data-close>Close</button>
+ <div class="split"><div class="art"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="168" rx="80" ry="10" fill="rgba(0,0,0,.4)"/><circle cx="100" cy="110" r="74" fill="#F3EDE3"/><circle cx="100" cy="110" r="58" fill="#E6DDCF"/>
+  <g id="l1" class="ly"><circle cx="100" cy="110" r="42" fill="#F1E8DB"/><circle cx="86" cy="98" r="3" fill="#fff"/><circle cx="112" cy="120" r="3" fill="#fff"/></g>
+  <g id="l2" class="ly"><circle cx="90" cy="108" r="17" fill="#C8401C"/><circle cx="116" cy="114" r="14" fill="#E4472B"/></g>
+  <g id="l3" class="ly"><circle cx="100" cy="92" r="5" fill="#245C45"/><circle cx="120" cy="100" r="4" fill="#E8B55A"/><circle cx="82" cy="124" r="4" fill="#245C45"/></g>
+  <g id="lid"><path d="M26 112a74 74 0 0 1 148 0z" fill="#C9B79C" stroke="#8A6A25" stroke-width="2"/><circle cx="100" cy="30" r="8" fill="#E8B55A"/></g></svg></div>
+ <div class="frm"><h2>Join the <em>loop</em></h2><div class="moods"><button class="on" data-t="login">Sign in</button><button data-t="register">Create account</button></div>
+  <div id="fn" style="display:none"><input id="aN" placeholder="Full name" autocomplete="name" maxlength="60"></div>
+  <input id="aE" type="email" placeholder="Email" autocomplete="email" maxlength="120"><input id="aP" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" maxlength="100">
+  <p class="cm" id="aM" role="alert"></p><button class="on" id="aGo">Sign in</button><p class="cm" id="aH"></p></div></div></section>
+<section class="ovl" id="ac" aria-label="Your account"><button class="x" data-close>Close</button><div class="acw">
+ <h2 id="acN">Hello</h2><div class="rw"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="tr" cx="40" cy="40" r="36" fill="none" stroke-width="7"/><circle class="pg" id="rg" cx="40" cy="40" r="36" fill="none" stroke-width="7"/></svg>
+  <div><div class="cnt"><b id="pts">0</b> Loop Points</div><p class="cm" id="ptn"></p></div></div>
+ <div class="ctl" style="margin-bottom:20px"><button id="adB" style="display:none">Admin dashboard</button><button id="lo">Sign out</button></div>
+ <h3 style="font:700 24px var(--hd);letter-spacing:-.03em">Your orders</h3><div id="oh"></div></div></section>
+<section class="ovl" id="ad" aria-label="Admin dashboard"><button class="x" data-close>Close</button><div class="acw" style="max-width:980px">
+ <h2>Dashboard</h2><div class="kp"><div><b id="k1">0</b><span>Orders</span></div><div><b id="k2">₹0</b><span>Revenue</span></div><div><b id="k3">0</b><span>Customers</span></div></div>
+ <h3 style="font:700 20px var(--hd)">Revenue, last 7 days</h3><div class="ch" id="chb"></div><div style="display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:-20px;margin-bottom:28px" id="chl"></div>
+ <h3 style="font:700 20px var(--hd)">Recent orders</h3><table class="tb"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="rt"></tbody></table></div></section>
+<section class="ovl" id="rd" aria-label="Restaurant menu"><button class="x" id="rdx" style="z-index:5">Close</button><div id="rdc"></div></section>
+<div id="toast" role="status"></div>
+<section>
+ <h2>Colour</h2>
+ <div class="sw">
+  <div style="background:#0E0D0C;color:#FFF8EF;border:1px solid var(--line)">Charcoal #0E0D0C</div>
+  <div style="background:#FFF8EF;color:#0E0D0C">Ivory #FFF8EF</div>
+  <div style="background:#FF6538;color:#fff">Tangerine #FF6538</div>
+  <div style="background:#245C45;color:#fff">Forest #245C45</div>
+  <div style="background:#E8B55A;color:#0E0D0C">Gold #E8B55A</div>
+  <div style="background:#F1E8DB;color:#0E0D0C">Beige #F1E8DB</div>
+ </div>
+</section>
+
+<section>
+ <h2>Type</h2>
+ <div class="ty">
+  <p style="font:700 clamp(40px,8vw,112px)/.95 var(--hd);letter-spacing:-.05em">Space Grotesk <small>Display, 72–140px on hero, tracking −0.05em</small></p>
+  <p style="font:italic 500 44px var(--ac)">Playfair Display italic <small>Accent words inside headlines</small></p>
+  <p>Manrope for interface and body copy, 16px at 1.55 line height. <small>Buttons, labels, prices, forms</small></p>
+ </div>
+</section>
+<footer><b>Preview:</b> budget search runs in your browser here; in the Java app it is served by BudgetServlet. Next step: port this library to <code>/js/motion/food-motion.js</code>, drive it from <code>data-motion</code> attributes rendered by JSP, then build the Java backend.</footer>
+</div>
+
+<script src="js/01-images.js"></script>
+<script src="js/02-dishes.js"></script>
+<script src="js/03-restaurants.js"></script>
+<script src="js/04-mock-api.js"></script>
+<script src="js/05-app.js"></script>
+<script src="js/06-app.js"></script>
+<script src="js/07-app.js"></script>
+<script src="js/08-app.js"></script>
+<script src="js/09-app.js"></script>
+<script src="js/10-app.js"></script>
+<script src="js/11-app.js"></script>
+<script src="js/12-app.js"></script>
+<script src="js/13-app.js"></script>
+<script src="js/14-app.js"></script>
+<script src="js/15-app.js"></script>
+<script src="js/16-app.js"></script>
+<script src="js/17-app.js"></script>
+</body>
+</html>
